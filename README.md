@@ -20,7 +20,7 @@ cabal update
     ```
     от най-горе.
 1. Ако имате някакво `IO ()`, което е "входна" точка на програмата ви,
-    правите тя да се казва `main` (т.е. сменяте тялото на наличния в `app/Main.hs`
+    правите тя да се казва `main` (т.е. сменяте тялото на наличния в `src/Lib.hs`
     ```haskell
     main :: IO ()
     main = putStrLn "Hi!"
@@ -34,16 +34,16 @@ cabal update
     Да речем, че на вас ви трябва [`Data.Map.Lazy`](https://hackage.haskell.org/package/containers-0.6.2.1/docs/Data-Map-Lazy.html) от [`containers`](https://hackage.haskell.org/package/containers-0.6.2.1).
 
     Слагате на нов ред
-    ```yaml
-    - containers
+    ```cabal
+      , containers
     ```
     и сте готови.
 
-    Секцията `dependencies` вече изглежда така:
-    ```yaml
-    build-depends:
-        - base >= 4.7 && < 5
-        - containers
+    Секцията `build-depends` вече изглежда така:
+    ```cabal
+      build-depends:
+          base >=4.7 && <5
+        , containers
     ```
 
 ### Инструкции за работа с повече от един source файл
@@ -118,7 +118,7 @@ module Foo.Bar.Baz where
 По време на разработка може да е полезно да се закоментира `-Werror` временно,
 за да може да се отложи оправянето им.
 
-При ползата на допълнителни пакети те се слагат под секцията `dependencies`.
+При ползата на допълнителни пакети те се слагат под секцията `build-depends`.
 
 ## Препоръчителна чистота на кода
 
